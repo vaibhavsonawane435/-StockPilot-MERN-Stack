@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: stockpilot-api
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm run start -w server
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: REGISTRATION_CODE
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: TRUST_PROXY_HOPS
+        value: '1'
